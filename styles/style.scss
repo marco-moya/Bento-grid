@@ -1,0 +1,318 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/static/DMSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/static/DMSans-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+$purple-100: hsl(254, 88%, 90%);
+$purple-500: hsl(256, 67%, 59%);
+$yellow-100: hsl(31, 66%, 93%);
+$yellow-500: hsl(39, 100%, 71%);
+$white: hsl(0, 0%, 100%);
+$black: hsl(0, 0%, 7%);
+$font-DMSAns: "DM Sans";
+
+@mixin content-center($direction: column, $justify: center, $align: center) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin respond-to($breakpoint) {
+  @if ($breakpoint == desktop) {
+    @media (min-width: 62rem) {@content};
+  }
+}
+
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  min-height: 100dvh;
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+  font-family: $font-DMSAns;
+  @include content-center();
+  background-color: #f3f3f3;
+  @include respond-to(desktop) {
+    padding: 4rem 1rem;
+  }
+}
+
+img {
+  width: 100%;
+  height: auto;
+}
+
+.bento {
+  width: 100%;
+  max-width: 1030px;
+  @include content-center();
+  gap: 2rem;
+  @include respond-to(desktop) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 1.2fr 0.2fr 0.5fr 0.5fr;
+    grid-template-areas: 
+      "create hero hero timing"
+      "create platforms schedule timing"
+      "ai platforms schedule timing"
+      "ai audience growth growth";
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+  &__card {
+    width: 100%;
+    border-radius: 12px;
+    @include respond-to(desktop) {
+      @include content-center();
+    }
+  }
+}
+
+.bento__card--hero {
+  width: 100%;
+  padding: 2rem;
+  background-color: $purple-500;
+  color: $white;
+  text-align: center;
+  grid-area: hero;
+  & .bento__title {
+    margin-bottom: 1rem;
+    font-size: 2.6rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    line-height: 2.5rem;
+    &--highlight {
+      color: $yellow-500;
+    }
+  }
+  & .bento__image {
+    width: 200px;
+  }
+  & .bento__text {
+    color: $yellow-100;
+    font-size: 18px;
+  }
+  @include respond-to(desktop) {
+    & .bento__title {
+      font-size: 3rem;
+      line-height: 3rem;
+    }
+  }
+}
+
+.bento__card--platforms {
+  padding: 1rem;
+  background-color: $white;
+  grid-area: platforms;
+  & .bento__image {
+    background-color: transparent;
+    @include respond-to(desktop) {
+      width: 100%;
+    }
+  }
+  & .bento__subtitle {
+    margin-top: 0.8rem;
+    font-weight: 500;
+    letter-spacing: -1px;
+    line-height: 1.5rem;
+  }
+  @include respond-to(desktop) {
+    & .bento__image {
+      width: 100%;
+    }
+    & .bento__subtitle {
+      font-size: 1.8rem;
+    }
+  }
+}
+
+.bento__card--schedule {
+  padding: 1rem;
+  background-color: $yellow-500;
+  grid-area: schedule;
+  & .bento__subtitle {
+    width: 80%;
+    font-weight: 500;
+    letter-spacing: -1px;
+    line-height: 1.5rem;
+  }
+  & .bento__image {
+    width: 65%;
+    margin-top: 1rem;
+  }
+  @include respond-to(desktop) {
+    justify-content: start;
+    overflow: hidden;
+    & .bento__subtitle {
+      width: 100%;
+      font-size: 1.8rem;
+    }
+    & .bento__image {
+      width: 100%;
+    }
+  }
+}
+
+.bento__card--timing {
+  padding: 2rem 1rem;
+  background-color: $purple-100;
+  @include content-center();
+  gap: 1.5rem;
+  grid-area: timing;
+  & .bento__subtitle {
+    font-weight: 500;
+    letter-spacing: -1px;
+    line-height: 1.5rem;
+  }
+  & .bento__text {
+    width: 90%;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  @include respond-to(desktop) {
+    justify-content: space-evenly;
+    & .bento__subtitle {
+      font-size: 2rem;
+    }
+    & .bento__text {
+      text-align: start;
+    }
+  }
+}
+
+.bento__card--growth {
+  padding: 1.7rem;
+  background-color: $purple-500;
+  @include content-center();
+  gap: 2rem;
+  grid-area: growth;
+  & .bento__image {
+    width: 80%;
+  }
+  & .bento__subtitle {
+    width: 70%;
+    color: $white;
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+  }
+  @include respond-to(desktop) {
+    padding: 1.4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    & .bento__image {
+      width: 100%;
+    }
+    & .bento__subtitle {
+      width: 100%;
+      text-align: start;
+      font-size: 2rem;
+      line-height: 1.7rem;
+    }
+  }
+}
+
+.bento__card--audience {
+  padding: 1rem 1.5rem;
+  background-color: $white;
+  grid-area: audience;
+  & .bento__stat {
+    font-size: 3rem;
+    font-weight: 500;
+  }
+  & .bento__text {
+    font-size: 18px;
+    font-weight: 500;
+  }
+  & .bento__image {
+    width: 60%;
+    margin-top: 1.5rem;
+  }
+  @include respond-to(desktop) {
+    padding: 1rem;
+    align-items: start;
+    & .bento__subtitle {
+      text-align: start;
+    }
+    & .bento__image {
+      width: 90%;
+    }
+  }
+}
+
+.bento__card--create {
+  padding: 2rem;
+  background-color: $yellow-100;
+  grid-area: create;
+  & .bento__subtitle {
+    font-size: 1.8rem;
+    font-weight: 500;
+    letter-spacing: -1px;
+    line-height: 1.5rem;
+    & em {
+      color: $purple-500;
+    }
+  }
+  & .bento__image {
+    width: 70%;
+    margin-top: 1.5rem;
+  }
+  @include respond-to(desktop) {
+    & .bento__image {
+      width: 100%;
+    }
+    & .bento__subtitle {
+      font-size: 2rem;
+      line-height: 2rem;
+    }
+  }
+}
+
+.bento__card--ai {
+  padding: 2rem;
+  background-color: $yellow-500;
+  grid-area: ai;
+  & .bento__subtitle {
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -1px;
+    line-height: 1.5rem;
+  }
+  & .bento__image {
+    width: 75%;
+    margin-top: 1.5rem;
+  }
+  @include respond-to(desktop) {
+    padding: 1.5rem;
+    justify-content: space-between;
+    & .bento__subtitle {
+      font-size: 2.1rem;
+      letter-spacing: -2px;
+      line-height: 2rem;
+    }
+    & .bento__image {
+      width: 100%;
+    }
+  }
+}
+
